@@ -17,11 +17,12 @@
 
   // Readwise tokens are opaque alphanumeric strings. Reject anything that
   // could not be one (whitespace inside, quotes, a pasted URL) before any
-  // request is made or anything is written to the SD card.
+  // request is made or anything is written to the SD card. Some Readwise
+  // tokens are 200 characters long, so the limit is 256.
   function normalizeToken(raw) {
     var token = String(raw == null ? '' : raw).trim();
     if (/^token\s+/i.test(token)) token = token.replace(/^token\s+/i, '');
-    return /^[A-Za-z0-9_-]{16,128}$/.test(token) ? token : '';
+    return /^[A-Za-z0-9_-]{16,256}$/.test(token) ? token : '';
   }
 
   function configPath(api) {

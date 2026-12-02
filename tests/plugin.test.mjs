@@ -80,7 +80,10 @@ test('normalizeToken accepts plain and "Token "-prefixed tokens and rejects junk
   const p = await loadPlugin();
   assert.equal(p.normalizeToken('  ' + GOOD_TOKEN + '\n'), GOOD_TOKEN);
   assert.equal(p.normalizeToken('Token ' + GOOD_TOKEN), GOOD_TOKEN);
-  for (const bad of ['', null, undefined, 'short', 'has space inside token value', 'https://readwise.io/access_token', GOOD_TOKEN + '"}']) {
+  const LONG_TOKEN = 'AbCdEf0123456789'.repeat(13).slice(0, 200);
+  assert.equal(LONG_TOKEN.length, 200);
+  assert.equal(p.normalizeToken(LONG_TOKEN), LONG_TOKEN, 'accepts 200-character tokens');
+  for (const bad of ['', null, undefined, 'short', 'has space inside token value', 'https://readwise.io/access_token', GOOD_TOKEN + '"}', 'a'.repeat(257)]) {
     assert.equal(p.normalizeToken(bad), '', `rejects ${JSON.stringify(bad)}`);
   }
 });

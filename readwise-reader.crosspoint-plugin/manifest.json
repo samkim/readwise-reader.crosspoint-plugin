@@ -3,7 +3,7 @@
   "title": "Readwise Reader",
   "description": "Download the EPUBs in your Readwise Reader library to the reader.",
   "author": "Sam Kim",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "mount": "settings",
   "compatibility": {
     "firmware_family": ["crosspoint"],
